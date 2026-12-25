@@ -2,7 +2,7 @@
 
 Finding where card fraud concentrates, and testing simple rules that a risk team could use to prioritise reviews.
 
-**Tools:** BigQuery (SQL), Python (Colab, data loading), Power BI
+**Tools:** BigQuery (SQL), Python (Colab, data loading), generative AI (Google Colab AI), Power BI
 
 ## Data
 
@@ -45,6 +45,14 @@ Rule 2 was rejected: more alerts than Rule 1, with far lower recall and precisio
 2. Use it for **review, not automatic blocking**, because about 7 in 10 alerts are false.
 3. **Review the `shopping_net` category** as a whole, not only single merchants.
 
+## GenAI review notes
+
+A Colab notebook drafts a two-sentence review note for each of the top 5 merchants by fraud loss. The model is given only figures queried from BigQuery and told to calculate nothing.
+
+An automated check flags any number in a note that was not in those figures. All 5 notes passed, and their figures matched the dashboard.
+
+The check cannot tell whether a number is used wrongly or a claim is overstated, so an analyst should still read each note.
+
 ## Limitations
 
 - Results come from simulated data and may not carry over to real transactions.
@@ -62,3 +70,5 @@ Rule 2 was rejected: more alerts than Rule 1, with far lower recall and precisio
 - `sql/01` to `sql/03`: category, merchant and monthly analysis
 - `sql/04` to `sql/07`: rule testing
 - `Merchant_Fraud_Dashboard.pbix`: Power BI dashboard
+- `genai_merchant_summaries.ipynb`: generates and checks the review notes
+- `merchant_summaries.csv`: the generated notes
