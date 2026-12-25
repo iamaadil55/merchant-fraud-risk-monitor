@@ -53,12 +53,12 @@ Rule 2 was rejected: more alerts than Rule 1, with far lower recall and precisio
 
 ## Dashboard
 
-![Overview](images/overview.png)
-![Merchants](images/merchants.png)
-![Rules](images/rules.png)
+![Overview](Overview.png)
+![Merchants](Merchant.png)
+![Rules](Rules.png)
 
 ## Files
 
 - `sql/01` to `sql/03`: category, merchant and monthly analysis
 - `sql/04` to `sql/07`: rule testing
-- `dashboard/`: Power BI file
+- `Merchant_Fraud_Dashboard.pbix`: Power BI dashboard
